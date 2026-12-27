@@ -425,7 +425,16 @@ mod tests {
         };
         let mut findings = Vec::new();
         let mut count = 0usize;
-        scan_directory(&dir, None, &registry, &opts, &mut findings, &mut count);
+        scan_directory(
+            &dir,
+            None,
+            &registry,
+            &opts,
+            false,
+            &mut findings,
+            &mut count,
+        )
+        .unwrap();
 
         let _ = std::fs::remove_dir_all(&dir);
 
